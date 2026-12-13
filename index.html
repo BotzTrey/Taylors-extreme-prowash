@@ -305,7 +305,12 @@
 
 <!-- ============ WORK ============ -->
 <style>
-  .work .head{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between;margin-bottom:32px}
+  .work .head{display:grid;grid-template-columns:1fr minmax(0,330px);gap:40px;align-items:center;margin-bottom:40px}
+  @media(max-width:760px){.work .head{grid-template-columns:1fr;gap:28px}}
+  .work .head .links{margin-top:22px}
+  .vid{position:relative;width:100%;max-width:330px;aspect-ratio:9/16;margin:0 auto;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 26px 50px rgba(0,0,0,.22)}
+  .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vid-note{font-size:.85rem;color:var(--muted);margin-top:10px;text-align:center}
   .work .lede{margin-bottom:0}
   .work .links{display:flex;flex-wrap:wrap;gap:10px}
   .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
@@ -324,11 +329,18 @@
       <div>
         <span class="kicker">Our work</span>
         <h2 class="h2">Recent jobs</h2>
-        <p class="lede">Houses, driveways, porches and pool decks from around South Georgia. More on Facebook and TikTok.</p>
+        <p class="lede">Watch Taylor on a job, then scroll through houses, driveways, porches and pool decks from around South Georgia. More on Facebook and TikTok.</p>
       </div>
-      <div class="links">
-        <a class="btn" href="https://www.facebook.com/profile.php?id=100084707336721" target="_blank" rel="noopener">Facebook</a>
-        <a class="btn ghost" href="https://www.tiktok.com/@taylorsextremeprowash" target="_blank" rel="noopener">TikTok</a>
+        <div class="links">
+          <a class="btn" href="https://www.facebook.com/profile.php?id=100084707336721" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn ghost" href="https://www.tiktok.com/@taylorsextremeprowash" target="_blank" rel="noopener">TikTok</a>
+        </div>
+      </div>
+      <div>
+        <div class="vid">
+          <iframe src="https://www.tiktok.com/player/v1/7717841752593337631?autoplay=1&amp;muted=1&amp;loop=1&amp;rel=0&amp;description=0&amp;music_info=0" title="Taylor's Extreme Prowash on the job (TikTok video)" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p class="vid-note"><a href="https://www.tiktok.com/@taylorsextremeprowash/video/7717841752593337631" target="_blank" rel="noopener">Watch on TikTok</a></p>
       </div>
     </div>
     <div class="gal">
