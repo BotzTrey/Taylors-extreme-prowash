@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taylor's Extreme Prowash</title>
-<meta name="claude:search" content="One-page website for Taylor's Extreme Prowash, a pressure washing business covering all of South Georgia. Visitors pick services, enter their home's square footage and request a free estimate; also shows house wash, driveway, roof, gutter and Christmas light services and a sticky call bar on phones. Black, white and red with water-blue accents, slab lettering, a red roofline motif the company's illustrated logo picture, a before/after patio slider and a gallery of real job photos.">
+<meta name="claude:search" content="One-page website for Taylor's Extreme Prowash, a pressure washing business covering all of South Georgia. Visitors pick services and request a free estimate; also shows house wash, driveway, roof, gutter and Christmas light services and a sticky call bar on phones. Black, white and red with water-blue accents, slab lettering, a red roofline motif the company's illustrated logo picture, a before/after patio slider and a gallery of real job photos.">
 <meta name="description" content="Free estimates on house washing, driveway pressure washing, roof cleaning, gutter cleaning and Christmas light installation across all of South Georgia. Call or text 912-614-6488.">
 <meta name="theme-color" content="#111111">
 <meta property="og:title" content="Taylor's Extreme Prowash | Free Estimates">
@@ -111,7 +111,7 @@
     <div>
       <span class="kicker">Free estimates · All of South Georgia</span>
       <h1>Wash it like it's <em>brand new</em></h1>
-      <p class="sub">House washing, driveways, roofs, gutters and Christmas lights. Pick your services, tell us your square footage, and Taylor gets back to you with a price.</p>
+      <p class="sub">House washing, driveways, roofs, gutters and Christmas lights. Pick your services, tell us a little about the job, and Taylor gets back to you with a price.</p>
       <div class="btns">
         <a class="btn" href="#estimate">Get my free estimate</a>
         <a class="btn ghost" href="tel:+19126146488">Call 912-614-6488</a>
@@ -266,7 +266,7 @@
     <h2 class="h2">Clean in three steps</h2>
     <p class="lede">No pressure, no guesswork.</p>
     <ol class="steps">
-      <li><h3>Request an estimate</h3><p>Pick your services and enter your home's square footage. Takes about a minute.</p></li>
+      <li><h3>Request an estimate</h3><p>Pick your services and tell us about the job. Takes about a minute.</p></li>
       <li><h3>Get your price</h3><p>Taylor reaches out with your free estimate and a day that works for you.</p></li>
       <li><h3>We clean it</h3><p>We show up, do the job right, and leave it looking brand new.</p></li>
     </ol>
@@ -418,20 +418,14 @@
         </div>
       </fieldset>
 
-      <div class="row">
-        <label for="fSqft">Home square footage
-          <input id="fSqft" name="Square footage" inputmode="numeric" placeholder="e.g. 1,800">
-          <span class="hint">Your best guess is fine.</span>
-        </label>
-        <label for="fStories">Stories
-          <select id="fStories" name="Stories">
-            <option value="">Pick one</option>
-            <option>1 story</option>
-            <option>2 stories</option>
-            <option>3+ stories</option>
-          </select>
-        </label>
-      </div>
+      <label for="fStories" style="max-width:320px">How many stories is the home?
+        <select id="fStories" name="Stories">
+          <option value="">Pick one</option>
+          <option>1 story</option>
+          <option>2 stories</option>
+          <option>3+ stories</option>
+        </select>
+      </label>
 
       <label for="fLights" id="lightsRow" hidden>Christmas lights: what do you want lit? <span class="opt">(optional)</span>
         <input id="fLights" name="Lights details" placeholder="e.g. Roofline and 4 porch columns, white lights">
@@ -552,8 +546,7 @@ form.addEventListener("submit", async e => {
       say("That didn't send. Please call or text 912-614-6488.", "err");
     }
   } else {
-    const sq = d["Square footage"];
-    const body = `Estimate request: ${d.Services}${sq ? ", " + sq + " sq ft" : ""}${d.Stories ? ", " + d.Stories : ""}. ${d.Name}, ${d.Phone}${d.Address ? ", " + d.Address : ""}. ${d["Lights details"] || ""} ${d.Details || ""}`.replace(/\s+/g, " ").trim();
+    const body = `Estimate request: ${d.Services}${d.Stories ? ", " + d.Stories : ""}. ${d.Name}, ${d.Phone}${d.Address ? ", " + d.Address : ""}. ${d["Lights details"] || ""} ${d.Details || ""}`.replace(/\s+/g, " ").trim();
     say("Opening a text to 912-614-6488. If nothing opens, text or call that number.");
     location.href = "sms:+1" + PHONE + "?&body=" + encodeURIComponent(body);
   }
