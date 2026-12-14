@@ -460,6 +460,7 @@
   .chips input:focus-visible + span{outline:3px solid var(--red);outline-offset:2px}
   .hint{font-size:.84rem;color:var(--muted);font-weight:400}
   #lightsRow[hidden]{display:none}
+  .hp{position:absolute!important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
   form .btn{width:100%;padding:16px}
   #formMsg{font-weight:600;font-size:.95rem;min-height:1.4em;text-align:center}
   #formMsg.ok{color:#127a3a} #formMsg.err{color:var(--red)}
@@ -531,6 +532,7 @@
       </div>
       <label for="fNote">Anything else? <span class="opt">(optional)</span><textarea id="fNote" name="Details" placeholder="Problem spots, gate codes, best days..."></textarea></label>
 
+      <div class="hp" aria-hidden="true"><label for="fHoney">Leave this empty</label><input id="fHoney" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
       <button class="btn" type="submit">Send my estimate request</button>
       <p id="formMsg" role="status"></p>
     </form>
@@ -591,6 +593,7 @@ if (pre) { const c = chips.find(x => x.value.toLowerCase().includes(pre.toLowerC
 
 /* estimate form */
 const form = document.getElementById("estForm"), msg = document.getElementById("formMsg");
+const formOpened = Date.now();
 const say = (t, cls) => { msg.textContent = t; msg.className = cls || ""; };
 form.addEventListener("submit", async e => {
   e.preventDefault();
@@ -600,6 +603,9 @@ form.addEventListener("submit", async e => {
   const d = Object.fromEntries(fd);
   if (!services.length) return say("Pick at least one service.", "err");
   if (!d.Name.trim() || !d.Phone.trim()) return say("Add your name and phone number so we can reach you.", "err");
+  // Bot protection: hidden honeypot field, too-fast submits, and a real phone number
+  if (d._honey || Date.now() - formOpened < 3000) { form.reset(); syncLights(); return say("Got it! Taylor will reach out soon with your free estimate.", "ok"); }
+  if (d.Phone.replace(/\D/g, "").length < 10) return say("Enter a 10-digit phone number so Taylor can reach you.", "err");
   d.Services = services.join(", ");
   if (FORM_EMAIL) {
     say("Sending...");
@@ -607,7 +613,7 @@ form.addEventListener("submit", async e => {
       const r = await fetch("https://formsubmit.co/ajax/" + FORM_EMAIL, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ ...d, _subject: "New estimate request: " + d.Services + " (" + d.Name + ")", _template: "table" })
+        body: JSON.stringify({ ...d, _subject: "New estimate request: " + d.Services + " (" + d.Name + ")", _template: "table", _blacklist: "seo, backlinks, crypto, bitcoin, casino, viagra, loan offer, web design services" })
       });
       if (!r.ok) throw new Error();
       form.reset(); syncLights();
